@@ -13,6 +13,11 @@ services:
     networks:
       - cscu-project3-network
 
+  go-api-2:
+    build: ./go-api
+    networks:
+      - cscu-project3-network
+
   frontend:
     build: ./frontend
     ports:
@@ -33,6 +38,7 @@ services:
       - frontend
       - dotnet-api
       - go-api
+      - go-api-2
     networks:
       - cscu-project3-network
 
