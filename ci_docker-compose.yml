@@ -1,0 +1,43 @@
+services:
+  dotnet-api:
+    image: YOUR_DOCKERHUB_USERNAME/dotnet-api-p3:YOUR_SHA
+    ports:
+      - "8080:8080"
+    networks:
+      - cscu-project3-network
+
+  go-api:
+    image: YOUR_DOCKERHUB_USERNAME/go-api-p3:YOUR_SHA
+    ports:
+      - "9090:9090"
+    networks:
+      - cscu-project3-network
+
+  frontend:
+    image: YOUR_DOCKERHUB_USERNAME/frontend-p3:YOUR_SHA
+    ports:
+      - "5000:5000"
+    environment:
+      DOTNET_API_URL: http://dotnet-api:8080
+      GO_API_URL: http://go-api:9090
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - cscu-project3-network
+
+  nginx:
+    image: YOUR_DOCKERHUB_USERNAME/nginx-p3:YOUR_SHA
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+    networks:
+      - cscu-project3-network
+
+networks:
+  cscu-project3-network:
+    name: cscu-project3-network
+    driver: bridge
