@@ -13,6 +13,11 @@ services:
     networks:
       - cscu-project3-network
 
+  go-api-2:
+    image: YOUR_DOCKERHUB_USERNAME/go-api-p3:YOUR_SHA
+    networks:
+      - cscu-project3-network
+
   frontend:
     image: YOUR_DOCKERHUB_USERNAME/frontend-p3:YOUR_SHA
     ports:
@@ -34,6 +39,7 @@ services:
       - frontend
       - dotnet-api
       - go-api
+      - go-api-2
     networks:
       - cscu-project3-network
 
